@@ -6,6 +6,7 @@ import { GiChampions } from "react-icons/gi";
 import { AiOutlineUserAdd, AiFillSetting } from "react-icons/ai";
 import { BiLogOut } from "react-icons/bi";
 import { AuthContext } from "../../../context/AuthContext";
+import { isDemoMode } from "../../../api";
 import "./sidebar.css";
 
 import { createBrowserHistory } from "history";
@@ -83,9 +84,11 @@ const Menu = ({
 
   return (
     <div className="sidebar">
-      <div className="sidebar-header">
-        <img src={logo} alt="Logo Atacadão" />
-      </div>
+      {!isDemoMode && (
+        <div className="sidebar-header">
+          <img src={logo} alt="Logo da empresa" />
+        </div>
+      )}
       <ul className="list-unstyled components">
         {options.map((option) => (
           <li className={`

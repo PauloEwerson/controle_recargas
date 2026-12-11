@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { useAuth } from "../../context/AuthContext";
+import { isDemoMode } from "../../api";
 
 import "./Login.css";
 
@@ -9,8 +10,8 @@ import logo from "../../assets/logo-h.png";
 import floatingReport from "../../assets/report-analysis-3.svg";
 
 const Login = () => {
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
+  const [username, setUsername] = useState(isDemoMode ? "demo" : "");
+  const [password, setPassword] = useState(isDemoMode ? "demo" : "");
   const [isLoading, setIsLoading] = useState(false);
   const [authError, setAuthError] = useState(false);
   const [showMessage, setShowMessage] = useState("");
@@ -93,9 +94,14 @@ const Login = () => {
                 </button>
               </div>
             </form>
+            {isDemoMode && (
+              <div className="copy-text">
+                Demonstração com dados fictícios. Versão completa com backend em PHP e MariaDB no repositório. Acesso: matrícula demo, senha demo.
+              </div>
+            )}
             <div className="copy-text">
               Desenvolvido por <i>Paulo Ewerson</i>
-              | Patos 199
+              {!isDemoMode && " | Patos 199"}
             </div>
           </div>
 
@@ -110,9 +116,11 @@ const Login = () => {
           
         </div>
       </div>
-      <div className="logo-container">
-        <img src={logo} alt="Logomarca Atacadão" className="company-logo" />
-      </div>
+      {!isDemoMode && (
+        <div className="logo-container">
+          <img src={logo} alt="Logomarca da empresa" className="company-logo" />
+        </div>
+      )}
     </section>
   );
 };
