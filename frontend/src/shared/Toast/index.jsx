@@ -1,6 +1,6 @@
 import React from "react";
 import { ToastContainer, toast } from "react-toastify";
-import "../../../node_modules/react-toastify/dist/ReactToastify.css";
+import "react-toastify/dist/ReactToastify.css";
 
 const Toast = ({ message, status }) => {
   if (message) {

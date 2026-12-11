@@ -1,15 +1,18 @@
 import React, { createContext, useState, useEffect, useContext } from 'react';
-import api from '../api';
+import api, { isDemoMode } from '../api';
 
 const AuthContext = createContext();
 
 
 const AuthProvider = ({ children }) => {
     // verifica se o usuário está autenticado a partir do cookie "user_auth"
-    const [isAuthenticated, setIsAuthenticated] = useState(document.cookie.split(";").some((item) => item.trim().startsWith("user_auth=")));
+    const [isAuthenticated, setIsAuthenticated] = useState(
+        document.cookie.split(";").some((item) => item.trim().startsWith("user_auth=")) ||
+        (isDemoMode && sessionStorage.getItem("controle_recargas_demo_session") === "true")
+    );
 
     // Usando a função getUserDataFromCookie para definir userData inicial
-    const [userData, setUserData] = useState('');
+    const [userData, setUserData] = useState(isDemoMode ? { name: 'Usuário Demonstração', registration: 'demo', perfil: 'admin', reuseOperators: false, ambient: 'demo' } : '');
 
     useEffect(() => {
         if (isAuthenticated && window.location.pathname === '/') {

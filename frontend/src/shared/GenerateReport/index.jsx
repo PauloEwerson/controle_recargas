@@ -3,6 +3,7 @@ import moment from "moment";
 
 import { HomeContext } from "../../context/HomeContext";
 import { OperatorsContext } from "../../context/OperatorsContext";
+import { isDemoMode } from "../../api";
 
 import MedalOuro from "../../assets/medal-ouro.png";
 import MedalPrata from "../../assets/medal-prata.png";
@@ -451,7 +452,7 @@ const GenerateReport = () => {
                   <div class="header">
                     <div class="header-content">
                       <div class="header-content-left">
-                        <img src="${logo}" alt="Logo Atacadão">
+                        ${isDemoMode ? "" : `<img src="${logo}" alt="Logo da empresa">`}
                       </div>
                       <div class="header-content-center">
                         <h1>Relatório de Recargas</h1>

@@ -1,6 +1,9 @@
 import axios from 'axios';
 
 import envJson from '../env.json';
+import { isDemoMode, demoApi } from '../demo/demoApi';
+
+export { isDemoMode };
 
 export const baseURL = (window.location.hostname === "localhost"
     ? (envJson.development.base_path)
@@ -8,6 +11,10 @@ export const baseURL = (window.location.hostname === "localhost"
 );
 
 const api = async (method, rota, data) => {
+    if (isDemoMode) {
+        return demoApi(method, rota, data);
+    }
+
     // Configura o cabeçalho para enviar credenciais (cookies)
     const headers = { withCredentials: true };      
 

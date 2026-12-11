@@ -1,6 +1,7 @@
 # Controle de Recargas
 
 - [Sobre o Projeto](#sobre-o-projeto)
+- [Demonstração](#demonstração)
 - [Executando em Produção](#executando-em-produção)
   - [Pré-requisitos](#pré-requisitos)
   - [Instalação](#instalação)
@@ -28,6 +29,31 @@ O **Controle de Recargas** é uma ferramenta dedicada a acompanhar as recargas d
 - Projeção de quando a meta será atingida
 
 O projeto também oferece um CRUD para gerenciar operadores e um relatório que exibe um ranking de vendas dos colaboradores.
+
+## Demonstração
+
+Demonstração com dados fictícios. Versão completa com backend em PHP e MariaDB no repositório.
+
+O modo demonstração roda somente o frontend, sem backend e sem banco de dados. As chamadas da API são respondidas em memória com operadores, vendas, meta e ranking fictícios. Ações de cadastro, edição, exclusão e definição de meta funcionam durante a sessão e não são salvas.
+
+Para executar localmente:
+
+```bash
+cd frontend
+npm install
+npm run start:demo
+```
+
+Acesso da demonstração: matrícula `demo`, senha `demo`.
+
+Para gerar a versão estática da demonstração:
+
+```bash
+cd frontend
+npm run build:demo
+```
+
+O arquivo `netlify.toml` na raiz do repositório já configura o deploy da demonstração no Netlify, com base `frontend`, comando `npm run build:demo`, publicação em `build` e Node 22.
 
 ## Executando em Produção
 
@@ -214,26 +240,7 @@ Após a instalação, será solicitado que você vá para a tela de login. A tel
 
 ## Credenciais de Acesso
 
-### Rota de Instalação no Frontend
-
-**Desenvolvimento**:
-- **Host**: db
-- **Nome do banco**: recargas_db
-- **Usuário do banco**: user
-- **Senha do banco**: password
-- **Reutilizar Portal de Sacolas**: Não
-- **Número da filial**: 999
-
-### Primeiro Acesso no Frontend
-- **Matrícula**: admin
-- **Senha**: admin
-
-> **Nota**: Por razões de segurança, é altamente recomendado alterar o usuário e senha padrões após o primeiro acesso.
-
-### Senha phpMyAdmin
-- **Usuário**: user
-- **Senha**: password
-
+As credenciais de banco de dados, do primeiro acesso e de ferramentas administrativas devem ser definidas na instalação de cada ambiente e não ficam registradas neste repositório. Para conhecer a interface sem instalar o backend, use o modo demonstração descrito acima, com matrícula `demo` e senha `demo`.
 
 ## Suporte
 
